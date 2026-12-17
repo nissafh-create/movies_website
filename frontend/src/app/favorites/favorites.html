@@ -1,0 +1,38 @@
+<div class="container mt-4">
+  <h2>My Favorites</h2>
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        @if (favorites.length > 0) {
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Duration</th>
+            <th>Price / Day</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        }
+        <tbody>
+          @for (film of favorites; track film.filmID) {
+          <tr>
+            <td>{{ film.filmTitle }}</td>
+            <td>{{ film.genre?.genreName }}</td>
+            <td>{{ film.filmDuration }} min</td>
+            <td>{{ film.rentalPricePerDay ?? 2.99 }} €</td>
+            <td>
+              <a class="btn btn-primary btn-sm me-2" [routerLink]="['/film-details', film.filmID]">Details</a>
+              <button type="button" class="btn btn-danger btn-sm" (click)="removeFavorite(film.filmID)">Remove</button>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="5">No favorites yet. <a routerLink="/films">Browse films</a></td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,78 @@
+<div class="container mt-4">
+  <h2>My Rentals</h2>
+
+  @if (errorMessage) {
+  <div class="alert alert-danger">{{ errorMessage }}</div>
+  }
+
+  <!-- HTML5 Video Player (Cloudflare R2 presigned URL + demo fallback) -->
+  @if (activeWatchLink) {
+  <div class="card shadow mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <strong>Now Watching: {{ activeWatchLink.filmTitle }}</strong>
+      <button type="button" class="btn btn-sm btn-secondary" (click)="closePlayer()">Close Player</button>
+    </div>
+    <div class="card-body text-center">
+      <video
+        [src]="videoLoadError ? 'http://localhost:8080/films/api/stream/demo/demo_video.mp4' : activeWatchLink.watchUrl"
+        (error)="onVideoError()"
+        controls
+        autoplay
+        playsinline
+        class="w-100 rounded"
+        style="max-height: 480px; background: #000;">
+      </video>
+      <small class="text-muted d-block mt-2">
+        Link expires at: {{ activeWatchLink.expiresAt | date:'dd/MM/yyyy HH:mm' }}
+      </small>
+    </div>
+  </div>
+  }
+
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        @if (rentals.length > 0) {
+        <thead>
+          <tr>
+            <th>Film</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Total Price</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        }
+        <tbody>
+          @for (rental of rentals; track rental.rentalID) {
+          <tr>
+            <td>
+              <a [routerLink]="['/film-details', rental.film.filmID]">{{ rental.film.filmTitle }}</a>
+            </td>
+            <td>{{ rental.startDate | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ rental.endDate | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ rental.totalPrice }} €</td>
+            <td>
+              <span [class]="rental.status === 'EN_COURS' ? 'badge bg-success' : 'badge bg-secondary'">
+                {{ rental.status === 'EN_COURS' ? 'Active' : 'Expired' }}
+              </span>
+            </td>
+            <td>
+              @if (rental.status === 'EN_COURS') {
+              <button type="button" class="btn btn-primary btn-sm" (click)="watchFilm(rental)">Watch</button>
+              } @else {
+              <a class="btn btn-outline-secondary btn-sm" [routerLink]="['/film-details', rental.film.filmID]">Rent Again</a>
+              }
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="6">You have no rentals yet. <a routerLink="/films">Browse films</a></td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,105 @@
+<div class="container mt-4">
+  <a routerLink="/films" class="btn btn-secondary mb-3">&larr; Back to Films</a>
+
+  @if (film) {
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <div class="row">
+        @if (film.posterUrl) {
+        <div class="col-md-3 mb-3">
+          <img [src]="film.posterUrl" [alt]="film.filmTitle" class="img-fluid rounded">
+        </div>
+        }
+        <div [class]="film.posterUrl ? 'col-md-9' : 'col-md-12'">
+          <div class="d-flex justify-content-between align-items-start">
+            <h2>{{ film.filmTitle }}</h2>
+            <button type="button" class="btn btn-outline-danger" (click)="toggleFavorite()">
+              {{ isFavorite ? 'Remove from Favorites' : 'Add to Favorites' }}
+            </button>
+          </div>
+
+          <p class="text-muted">
+            Genre: <strong>{{ film.genre?.genreName || 'N/A' }}</strong> |
+            Duration: <strong>{{ film.filmDuration }} min</strong> |
+            Release Date: <strong>{{ film.filmReleaseDate | date:'dd/MM/yyyy' }}</strong>
+          </p>
+          <p>{{ film.filmDescription }}</p>
+
+          @if (film.trailerUrl) {
+          <a [href]="film.trailerUrl" target="_blank" class="btn btn-outline-primary btn-sm mb-3">
+            Watch Trailer
+          </a>
+          }
+
+          <hr>
+          <h5>Rent this Film</h5>
+          <p class="mb-2">
+            Price per day: <strong>{{ film.rentalPricePerDay ?? 2.99 }} €</strong> |
+            Your Wallet Balance: <strong>{{ walletBalance }} €</strong>
+            (<a routerLink="/wallet">Top up</a>)
+          </p>
+          <div class="row align-items-end g-2 mb-3">
+            <div class="col-sm-3">
+              <label>Days (1 - 90)</label>
+              <input type="number" min="1" max="90" [(ngModel)]="days" name="days" class="form-control">
+            </div>
+            <div class="col-sm-4">
+              <p class="mb-1">Total: <strong>{{ getTotalPrice() }} €</strong></p>
+              <button type="button" class="btn btn-success" (click)="rentFilm()">Rent Film</button>
+            </div>
+          </div>
+
+          @if (message) {
+          <div class="alert alert-success">{{ message }} <a routerLink="/my-rentals">Go to My Rentals</a></div>
+          }
+          @if (errorMessage) {
+          <div class="alert alert-danger">{{ errorMessage }}</div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews Section -->
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <h4>Reviews ({{ reviewsCount }}) - Average: {{ averageRating }} / 5</h4>
+
+      <form class="row g-2 mt-2 mb-4">
+        <div class="col-sm-2">
+          <label>Rating (1-5)</label>
+          <select class="form-control" [(ngModel)]="newRating" name="rating">
+            <option [value]="5">5 - Excellent</option>
+            <option [value]="4">4 - Good</option>
+            <option [value]="3">3 - Average</option>
+            <option [value]="2">2 - Poor</option>
+            <option [value]="1">1 - Bad</option>
+          </select>
+        </div>
+        <div class="col-sm-8">
+          <label>Comment</label>
+          <input type="text" [(ngModel)]="newComment" name="comment" class="form-control" placeholder="Write your review...">
+        </div>
+        <div class="col-sm-2 d-flex align-items-end">
+          <button type="button" class="btn btn-primary w-100" (click)="submitReview()">Submit</button>
+        </div>
+      </form>
+
+      @for (rev of reviews; track rev.reviewID) {
+      <div class="border-bottom py-2 d-flex justify-content-between align-items-center">
+        <div>
+          <strong>{{ rev.username }}</strong> - Rating: <strong>{{ rev.rating }}/5</strong>
+          <p class="mb-0">{{ rev.comment }}</p>
+          <small class="text-muted">{{ rev.createdAt | date:'dd/MM/yyyy HH:mm' }}</small>
+        </div>
+        @if (rev.username === authService.loggedUser || authService.isAdmin()) {
+        <button type="button" class="btn btn-sm btn-danger" (click)="deleteReview(rev.reviewID)">Delete</button>
+        }
+      </div>
+      } @empty {
+      <p class="text-muted">No reviews yet. Be the first to review!</p>
+      }
+    </div>
+  </div>
+  }
+</div>

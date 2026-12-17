@@ -1,0 +1,65 @@
+<div class="container">
+    <div>
+        <h2>Update Film:</h2>
+    </div>
+    <form>
+        <div hidden class="col-sm-2 col-md-2 col-lg-2">
+            <label>Film ID</label>
+            <input type="text" [(ngModel)]="currentFilm.filmID" name="filmID" class="form-control">
+        </div>
+
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>Title</label>
+            <input type="text" [(ngModel)]="currentFilm.filmTitle" name="filmTitle" class="form-control">
+        </div>
+
+        <div class="col-sm-6 col-md-6 col-lg-6">
+            <label>Description</label>
+            <input type="text" [(ngModel)]="currentFilm.filmDescription" name="filmDescription" class="form-control">
+        </div>
+
+        <div class="col-sm-2 col-md-2 col-lg-2">
+            <label>Duration (minutes)</label>
+            <input type="number" [(ngModel)]="currentFilm.filmDuration" name="filmDuration" class="form-control">
+        </div>
+
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>Release Date</label>
+            <input type="date" [ngModel]="currentFilm.filmReleaseDate | date: 'yyyy-MM-dd'"
+                (ngModelChange)="currentFilm.filmReleaseDate = $event" name="filmReleaseDate" class="form-control">
+        </div>
+
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>Genre</label>
+            <select class="form-control form-control-lg" id="genreID" name="genreID" [(ngModel)]="updatedGenreId">
+                @for (genre of genres; track genre.genreID) {
+                <option [value]="genre.genreID">{{ genre.genreName }}</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-sm-2 col-md-2 col-lg-2">
+            <label>Price / Day (€)</label>
+            <input type="number" step="0.01" [(ngModel)]="currentFilm.rentalPricePerDay" name="rentalPricePerDay" class="form-control">
+        </div>
+
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>Cloudflare R2 Video Key</label>
+            <input type="text" [(ngModel)]="currentFilm.videoKey" name="videoKey" class="form-control">
+        </div>
+
+        <div class="col-sm-6 col-md-6 col-lg-6">
+            <label>Poster URL (optional)</label>
+            <input type="text" [(ngModel)]="currentFilm.posterUrl" name="posterUrl" class="form-control">
+        </div>
+
+        <div class="col-sm-6 col-md-6 col-lg-6">
+            <label>Trailer URL (optional)</label>
+            <input type="text" [(ngModel)]="currentFilm.trailerUrl" name="trailerUrl" class="form-control">
+        </div>
+
+        <div class="mt-2">
+            <button type="button" (click)="updateFilm()" class="btn btn-success">Update</button>
+        </div>
+    </form>
+</div>

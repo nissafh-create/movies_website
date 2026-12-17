@@ -1,0 +1,21 @@
+<form>
+  <div [hidden]="isAdding">
+    <label>Genre ID</label>
+    <input type="text" [(ngModel)]="genre.genreID" name="genreID" class="form-control w-25" readonly>
+  </div>
+  <div>
+    <label>Genre Name</label>
+    <input type="text" [(ngModel)]="genre.genreName" name="genreName" class="form-control"
+      placeholder="Enter genre name...">
+  </div>
+  <div class="mt-2">
+    <label>Genre Description</label>
+    <textarea [(ngModel)]="genre.genreDescription" name="genreDescription" class="form-control" rows="2"
+      placeholder="Enter genre description..."></textarea>
+  </div>
+  <div class="mt-2">
+    <button type="button" [disabled]="!genre.genreName" class="btn btn-success"
+      (click)="saveGenre()">{{ isAdding ? 'Add' : 'Update' }}</button>
+  </div>
+</form>
+

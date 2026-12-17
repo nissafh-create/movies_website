@@ -1,0 +1,68 @@
+<div class="container mt-4">
+  <h2>My Wallet</h2>
+
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <h4>Current Balance: <strong>{{ wallet?.balance ?? 0 }} €</strong></h4>
+
+      <div class="mt-3 mb-3">
+        <span class="me-2">Quick Top-Up:</span>
+        <button type="button" class="btn btn-outline-success me-2" (click)="topUp(10)">+10 €</button>
+        <button type="button" class="btn btn-outline-success me-2" (click)="topUp(25)">+25 €</button>
+        <button type="button" class="btn btn-outline-success me-2" (click)="topUp(50)">+50 €</button>
+        <button type="button" class="btn btn-outline-success" (click)="topUp(100)">+100 €</button>
+      </div>
+
+      <form class="row g-2 align-items-end">
+        <div class="col-sm-3">
+          <label>Custom Amount (€)</label>
+          <input type="number" min="1" max="500" [(ngModel)]="customAmount" name="customAmount" class="form-control">
+        </div>
+        <div class="col-sm-2">
+          <button type="button" class="btn btn-success" (click)="topUp(customAmount)">Add Funds</button>
+        </div>
+      </form>
+
+      @if (message) {
+      <div class="alert alert-success mt-3">{{ message }}</div>
+      }
+      @if (errorMessage) {
+      <div class="alert alert-danger mt-3">{{ errorMessage }}</div>
+      }
+    </div>
+  </div>
+
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <h5>Transaction History</h5>
+      <table class="table table-striped">
+        @if (transactions.length > 0) {
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Amount</th>
+          </tr>
+        </thead>
+        }
+        <tbody>
+          @for (tx of transactions; track tx.transactionID) {
+          <tr>
+            <td>{{ tx.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ tx.type }}</td>
+            <td>{{ tx.description }}</td>
+            <td [class]="tx.amount >= 0 ? 'text-success fw-bold' : 'text-danger fw-bold'">
+              {{ tx.amount >= 0 ? '+' : '' }}{{ tx.amount }} €
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="4">No transactions yet.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

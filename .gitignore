@@ -1,0 +1,17 @@
+# Compiled & build outputs
+target/
+build/
+dist/
+out/
+
+# Node & Angular
+node_modules/
+.angular/
+npm-debug.log*
+
+# IDEs & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
