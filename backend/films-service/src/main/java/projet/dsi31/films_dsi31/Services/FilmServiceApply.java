@@ -39,7 +39,7 @@ public class FilmServiceApply implements FilmService {
 
     @Override
     public Film getFilm(Long id) {
-        return filmRepository.getReferenceById(id);
+        return filmRepository.findById(id).orElse(null);
     }
 
     @Override

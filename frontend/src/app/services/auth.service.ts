@@ -56,7 +56,10 @@ export class AuthService {
 
   loadToken() {
     this.token = localStorage.getItem('jwt')!;
-    this.decodeJWT();
+    if (this.token && !this.isTokenExpired()) {
+      this.isloggedIn = true;
+      this.decodeJWT();
+    }
   }
 
   getToken(): string {
